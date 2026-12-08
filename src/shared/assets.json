@@ -1,0 +1,41 @@
+{
+  "models": {
+    "room": "assets/models/room/room.glb",
+    "walk": "assets/models/character/walk.glb",
+    "reading": "assets/models/character/reading.glb",
+    "supine": "assets/models/character/supine.glb",
+    "tail_before": "assets/models/character/tail-before.glb",
+    "tail_fixed": "assets/models/character/tail-fixed.glb",
+    "tail_contact": "assets/models/character/tail-contact.glb"
+  },
+  "textures": {
+    "expressions": {
+      "happy": "assets/textures/expressions/happy.ktx2",
+      "wink": "assets/textures/expressions/wink.ktx2",
+      "sleepy": "assets/textures/expressions/sleepy.ktx2",
+      "surprised": "assets/textures/expressions/surprised.ktx2"
+    }
+  },
+  "images": {
+    "emotions": {
+      "default": "assets/images/icons/default.webp",
+      "happy": "assets/images/icons/happy.webp",
+      "wink": "assets/images/icons/wink.webp",
+      "sleepy": "assets/images/icons/sleepy.webp",
+      "surprised": "assets/images/icons/surprised.webp"
+    },
+    "loading": "assets/images/loading/full-character.webp"
+  },
+  "environments": {
+    "day": "assets/textures/environments/day.webp",
+    "dusk": "assets/textures/environments/dusk.webp",
+    "night": "assets/textures/environments/night.webp",
+    "rain": "assets/textures/environments/rain.webp",
+    "snow": "assets/textures/environments/snow.webp"
+  },
+  "data": {
+    "room": "data/room.json",
+    "poses": "data/poses.json",
+    "playlist": "data/playlist.json"
+  }
+}

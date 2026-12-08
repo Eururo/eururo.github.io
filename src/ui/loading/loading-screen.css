@@ -1,0 +1,401 @@
+body.is-booting .game-hud,
+body.is-booting #welcome-hint,
+body.is-booting #pose-context,
+body.is-booting #now-playing {
+  visibility: hidden !important;
+  pointer-events: none;
+}
+#loading-status.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  transform: none;
+  padding: 28px 20px;
+  background: #f6f0f3;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #746079;
+  overflow: auto;
+  isolation: isolate;
+  opacity: 1;
+  transition: opacity 0.32s ease;
+  min-height: 100dvh;
+}
+#loading-status[hidden],
+.boot-screen [hidden] {
+  display: none !important;
+}
+.boot-screen.is-leaving {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+.boot-content {
+  position: relative;
+  width: min(100%, 390px);
+  text-align: center;
+  z-index: 1;
+}
+.boot-eyebrow {
+  font: 500 9px/1.5 sans-serif;
+  letter-spacing: 0.29em;
+  color: #a18ba6;
+  margin: 0 0 16px;
+}
+.boot-title {
+  font-family: 'Songti SC', 'STSong', 'SimSun', serif;
+  font-size: 32px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  margin: 11px 0 8px;
+  color: #77607e;
+}
+.boot-title > span {
+  letter-spacing: 0;
+  color: #bd929c;
+}
+.boot-subtitle {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #9b879e;
+  line-height: 1.8;
+  margin: 0;
+}
+.boot-illustration {
+  position: relative;
+  width: min(340px, 100%);
+  aspect-ratio: 360/230;
+  margin: auto;
+}
+.boot-room {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.boot-companion {
+  position: absolute;
+  width: 34%;
+  left: 34%;
+  top: 21%;
+  animation: boot-breathe 3.6s ease-in-out infinite;
+  transform-origin: 50% 95%;
+}
+.boot-companion img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 5px 6px #a8879b12);
+}
+.boot-acorn {
+  position: absolute;
+  left: 43%;
+  bottom: 3%;
+  font-size: 14px;
+  color: #d3a45f;
+  animation: boot-acorn 3.6s ease-in-out infinite;
+}
+.boot-lamp-light {
+  animation: boot-glow 4.5s ease-in-out infinite;
+  transform-origin: 104px 115px;
+}
+.boot-spark {
+  position: absolute;
+  color: #c3a8be;
+  animation: boot-spark 4s ease-in-out infinite;
+  line-height: 1;
+}
+.boot-spark-one {
+  left: 42%;
+  top: 14%;
+  font-size: 18px;
+}
+.boot-spark-two {
+  left: 76%;
+  top: 65%;
+  font-size: 11px;
+  animation-delay: -1.4s;
+}
+.boot-spark-three {
+  left: 14%;
+  top: 50%;
+  font-size: 26px;
+  animation-delay: -2.8s;
+}
+.boot-haze {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(48px);
+  opacity: 0.65;
+}
+.boot-haze-one {
+  width: min(580px, 90vw);
+  height: min(580px, 90vw);
+  background: #e9ddef;
+  top: -23%;
+  right: -12%;
+}
+.boot-haze-two {
+  width: min(600px, 90vw);
+  height: min(600px, 90vw);
+  background: #f8e7d9;
+  bottom: -26%;
+  left: -12%;
+}
+.boot-progress {
+  width: 120px;
+  height: 3px;
+  background: #e5d9e8;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 29px auto 17px;
+}
+.boot-progress > span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: #b597c5;
+  animation: boot-progress 1.9s ease-in-out infinite;
+}
+.boot-copy {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #8b7396;
+  margin: 0;
+  min-height: 22px;
+}
+.boot-steps {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  font-size: 10px;
+  color: #b09db3;
+  margin: 17px 0 0;
+  line-height: 1.6;
+}
+.boot-steps li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.boot-step-dot {
+  width: 5px;
+  height: 5px;
+  border: 1px solid #cfbfd4;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.boot-steps li[aria-current='step'] {
+  color: #93729f;
+}
+.boot-steps li[aria-current='step'] .boot-step-dot {
+  background: #b99dc9;
+  border-color: #b99dc9;
+  box-shadow: 0 0 0 3px #b99dc919;
+}
+.boot-steps li.is-done {
+  color: #9b8c9c;
+}
+.boot-steps li.is-done .boot-step-dot {
+  width: 6px;
+  height: 4px;
+  border: solid #b19bb9;
+  border-width: 0 0 1.5px 1.5px;
+  border-radius: 0;
+  transform: rotate(-45deg);
+  margin-top: -2px;
+}
+.boot-slow,
+.boot-error {
+  font-size: 11px;
+  line-height: 1.9;
+  max-width: 290px;
+  margin: 20px auto 0;
+  color: #a18a98;
+}
+.boot-error {
+  color: #a16e7d;
+}
+.boot-retry {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border-radius: 30px;
+  border: 1px solid #d9c9df;
+  background: #fffaf8;
+  color: #93749f;
+  font-size: 12px;
+  text-decoration: none;
+  margin: 16px 0 0;
+  min-height: 42px;
+  box-sizing: border-box;
+}
+.boot-retry:hover {
+  background: #fff;
+  border-color: #bda3c9;
+}
+.boot-retry:focus-visible {
+  outline: 2px solid #ab8cbd;
+  outline-offset: 4px;
+}
+.boot-footer {
+  position: absolute;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  left: 20px;
+  right: 20px;
+  text-align: center;
+  color: #b4a1b6;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  margin: 0;
+}
+.boot-screen[data-state='error'] .boot-progress > span,
+.boot-screen[data-state='error'] .boot-companion,
+.boot-screen[data-state='error'] .boot-spark,
+.boot-screen[data-state='error'] .boot-lamp-light {
+  animation-play-state: paused;
+}
+.boot-screen[data-state='error'] .boot-progress {
+  opacity: 0.35;
+}
+@keyframes boot-breathe {
+  0%,
+  100% {
+    transform: scale(1, 0.992) rotate(-0.6deg);
+  }
+  50% {
+    transform: scale(1, 1.008) rotate(0.6deg);
+  }
+}
+@keyframes boot-acorn {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+@keyframes boot-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes boot-spark {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(2px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-3px);
+  }
+}
+@keyframes boot-progress {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+@media (max-width: 430px) {
+  #loading-status.boot-screen {
+    padding: 28px 20px 65px;
+  }
+  .boot-eyebrow {
+    font-size: 8px;
+    margin-bottom: 10px;
+  }
+  .boot-title {
+    font-size: 29px;
+  }
+  .boot-subtitle {
+    font-size: 11px;
+  }
+  .boot-progress {
+    margin-top: 25px;
+  }
+  .boot-steps {
+    gap: 14px;
+  }
+}
+@media (max-height: 620px) {
+  #loading-status.boot-screen {
+    padding: 20px 20px 48px;
+  }
+  .boot-illustration {
+    width: 235px;
+  }
+  .boot-eyebrow {
+    margin: 0;
+  }
+  .boot-title {
+    font-size: 26px;
+    margin: 3px 0;
+  }
+  .boot-progress {
+    margin-top: 16px;
+    margin-bottom: 10px;
+  }
+  .boot-steps {
+    margin-top: 10px;
+  }
+  .boot-footer {
+    bottom: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loading-status.boot-screen,
+  .boot-steps li {
+    transition: none;
+  }
+  .boot-companion,
+  .boot-acorn,
+  .boot-lamp-light,
+  .boot-spark,
+  .boot-progress > span {
+    animation: none !important;
+  }
+  .boot-progress > span {
+    transform: translateX(68%);
+  }
+  .boot-haze {
+    filter: none;
+    opacity: 0.28;
+  }
+}
+@media (max-height: 450px) {
+  .boot-illustration {
+    width: 165px;
+  }
+  .boot-eyebrow,
+  .boot-subtitle,
+  .boot-footer {
+    display: none;
+  }
+  .boot-title {
+    font-size: 24px;
+  }
+  .boot-progress {
+    margin: 14px auto 10px;
+  }
+}

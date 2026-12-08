@@ -1,0 +1,6 @@
+node_modules/
+dist/
+public/
+artifacts/
+release/
+package-lock.json

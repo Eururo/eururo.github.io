@@ -1,0 +1,14 @@
+:root {
+  --ink: #5e4b68;
+  --muted: #9985a3;
+  --line: #e7dce9;
+  --purple: #ac8dbe;
+  --cream: #fffaf8;
+  --shell-ink: #66536b;
+  --shell-muted: #9a859e;
+  --shell-paper: #fffcf8;
+  --shell-line: #e9e0e8;
+  --shell-accent: #9b7fae;
+  --shell-soft: #f0e7f3;
+  --shell-shadow: 0 18px 70px #4d335329;
+}

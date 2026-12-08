@@ -1,169 +1,685 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#eee4ed">
-  <title>MINIVE小屋 · 留一点时间给自己</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./room-ui.css">
-  <link rel="stylesheet" href="./game-ui.css?v=sleep-marker-v20">
-  <link rel="stylesheet" href="./game-shell.css?v=loading-v15">
-  <link rel="stylesheet" href="./poster-ui.css?v=adaptive-posters-v12">
-  <link rel="stylesheet" href="./boot-screen.css?v=full-character-v17">
-  <script src="./loading-screen.js?v=loading-screen-v16" defer></script>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#eee4ed" />
+    <title>minive room v1 · MINIVE小屋</title>
+    <link rel="icon" href="data:," />
 
-<!-- runtime-v15-preloads -->
-<link rel="modulepreload" href="./game-v15.js?v=180cb2ee84b43011" fetchpriority="high">
-<link rel="preload" href="./assets/runtime-v15/room.glb?v=688ad8a9cea6c76d" as="fetch" crossorigin fetchpriority="low">
-<link rel="preload" href="./assets/runtime-v15/49bd8f6a8cc389c9c207b9e5.ktx2" as="fetch" crossorigin fetchpriority="low">
-<link rel="preload" href="./assets/runtime-v15/a63aa3ed3fbeb80927892310.ktx2" as="fetch" crossorigin fetchpriority="low">
-<link rel="preload" href="./assets/runtime-v15/walk.glb?v=06373456aeae1218" as="fetch" crossorigin fetchpriority="low">
-<link rel="preload" href="./assets/runtime-v15/7088b9f582c0f47f756516ea.ktx2" as="fetch" crossorigin fetchpriority="low">
-<link rel="preload" href="./assets/runtime-v15/f0a8771322a845f9cf308eb7.ktx2" as="fetch" crossorigin fetchpriority="low">
-<link rel="preload" href="./assets/runtime-v15/90eba32ab43eaec13b79a94a.ktx2" as="fetch" crossorigin fetchpriority="low">
-<link rel="preload" href="./assets/runtime-v15/572bd3aeffedf15fdc57a1a5.ktx2" as="fetch" crossorigin fetchpriority="low">
-<link rel="preload" href="./vendor/three/examples/jsm/libs/basis/basis_transcoder.wasm" as="fetch" crossorigin fetchpriority="low">
-<!-- /runtime-v15-preloads -->
-</head>
-<body class="is-booting">
-  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7"/></symbol>
-    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3-.5 2.1-2 .9-1.9-.7-2 3.4 1.5 1.5-.1 2.5L2.5 14l2 3.5 2.1-.6 2 1.2.4 2.4h4l.5-2.3 2-1.1 2.1.6 2-3.5-1.6-1.5v-2.3l1.6-1.5-2-3.5-2.1.6-2-1.1L13 3Z"/><circle cx="11" cy="11.8" r="3.1"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-    <symbol id="i-dusk" viewBox="0 0 24 24"><path d="M3 15h18M6 15a6 6 0 0 1 12 0M12 3v3M3.5 7l2 2m13-2-2 2M6 19h12"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/><path d="M17 3v4m-2-2h4"/></symbol>
-    <symbol id="i-rain" viewBox="0 0 24 24"><path d="M6 14a4 4 0 1 1 .5-8 6 6 0 0 1 11.3 1.7A3.2 3.2 0 1 1 18 14H6ZM7 18l-1 3m7-3-1 3m7-3-1 3"/></symbol>
-    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M3.5 10l4-1-1-4M20.5 14l-4 1 1 4M6.5 19l1-4-4-1M17.5 5l-1 4 4 1"/></symbol>
-    <symbol id="i-volume" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
-    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 2v8M6 10h12"/></symbol>
-    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="16.5" cy="16" rx="3.5" ry="3"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3c0 12-3 17-10 17A7 7 0 0 1 3 13C3 6 9 3 20 3ZM4 20 16 8"/></symbol>
-  </svg>
-  <main inert id="stage" aria-label="可以探索和互动的小屋"></main>
-  <header class="game-hud">
-    <div class="room-brand"><span class="brand-mark"><svg class="icon"><use href="#i-home"/></svg></span><div><h1>MINIVE小屋<span class="brand-dot">.</span></h1><p id="room-subtitle" aria-live="polite">留一点时间，给自己</p></div></div>
-    <div class="hud-actions"><span class="weather-status"><svg class="icon" aria-hidden="true"><use id="hud-weather-icon" href="#i-dusk"/></svg><span id="hud-weather-name">黄昏</span></span><button id="open-settings" class="icon-button settings-trigger" aria-label="打开设置" aria-haspopup="dialog" aria-controls="settings-dialog" aria-expanded="false" disabled><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></button></div>
-  </header>
+    <!-- Critical room, avatar and texture preloads -->
+    <link
+      rel="preload"
+      href="%BASE_URL%assets/models/room/room.glb"
+      as="fetch"
+      crossorigin
+      fetchpriority="low"
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%assets/textures/room/49bd8f6a8cc389c9c207b9e5.ktx2"
+      as="fetch"
+      crossorigin
+      fetchpriority="low"
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%assets/textures/room/a63aa3ed3fbeb80927892310.ktx2"
+      as="fetch"
+      crossorigin
+      fetchpriority="low"
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%assets/models/character/walk.glb"
+      as="fetch"
+      crossorigin
+      fetchpriority="low"
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%assets/textures/character/7088b9f582c0f47f756516ea.ktx2"
+      as="fetch"
+      crossorigin
+      fetchpriority="low"
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%assets/textures/character/f0a8771322a845f9cf308eb7.ktx2"
+      as="fetch"
+      crossorigin
+      fetchpriority="low"
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%assets/textures/character/90eba32ab43eaec13b79a94a.ktx2"
+      as="fetch"
+      crossorigin
+      fetchpriority="low"
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%assets/textures/character/572bd3aeffedf15fdc57a1a5.ktx2"
+      as="fetch"
+      crossorigin
+      fetchpriority="low"
+    />
+    <link
+      rel="preload"
+      href="/node_modules/three/examples/jsm/libs/basis/basis_transcoder.wasm"
+      as="fetch"
+      crossorigin
+      fetchpriority="low"
+    />
 
-  <section id="loading-status" class="boot-screen" aria-label="正在打开MINIVE小屋" role="status" aria-live="polite" aria-atomic="true" data-state="loading">
-    <div class="boot-haze boot-haze-one" aria-hidden="true"></div><div class="boot-haze boot-haze-two" aria-hidden="true"></div>
-    <div class="boot-content">
-      <p class="boot-eyebrow">A LITTLE MOMENT FOR YOU</p>
-      <div class="boot-illustration" aria-hidden="true">
-        <svg class="boot-room" viewBox="0 0 360 230" fill="none">
-          <defs><linearGradient id="boot-wall" x1="80" y1="35" x2="270" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#e6d8ed"/><stop offset="1" stop-color="#f3e7ed"/></linearGradient><linearGradient id="boot-sky" x1="236" y1="48" x2="236" y2="140" gradientUnits="userSpaceOnUse"><stop stop-color="#c4aecf"/><stop offset="1" stop-color="#efd0bf"/></linearGradient><radialGradient id="boot-lamp-glow"><stop stop-color="#ffdfa6" stop-opacity=".75"/><stop offset="1" stop-color="#ffdfa6" stop-opacity="0"/></radialGradient></defs>
-          <ellipse cx="180" cy="213" rx="145" ry="10" fill="#baa4c5" opacity=".13"/>
-          <path d="M53 199V70a12 12 0 0 1 6-10l115-42a17 17 0 0 1 12 0l115 42a12 12 0 0 1 6 10v129" fill="url(#boot-wall)"/>
-          <path d="M48 202h264" stroke="#c5acaa" stroke-width="7" stroke-linecap="round"/>
-          <rect x="217" y="54" width="63" height="81" rx="8" fill="url(#boot-sky)" stroke="#fff7ed" stroke-width="6"/>
-          <path d="M248 56v76m-28-38h58" stroke="#fff7ed" stroke-width="3"/>
-          <circle cx="262" cy="72" r="5" fill="#fff4da"/>
-          <path d="m231 118 7-9 7 9m8 0 6-6 6 6" stroke="#b5a1bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M209 55v81m78-81v81" stroke="#f8eee9" stroke-width="9" stroke-linecap="round"/>
-          <ellipse cx="183" cy="197" rx="61" ry="9" fill="#bda3cb" opacity=".3"/>
-          <ellipse cx="183" cy="193" rx="51" ry="8" fill="#d5c0e0"/>
-          <g class="boot-lamp-light"><circle cx="104" cy="115" r="54" fill="url(#boot-lamp-glow)"/><path d="m91 87-19 89h64l-19-89" fill="#ffdda3" opacity=".1"/></g>
-          <path d="M103 56v32" stroke="#b49ba4" stroke-width="3" stroke-linecap="round"/>
-          <path d="M83 87a20 20 0 0 1 40 0" fill="#d5b7c5"/><path d="M81 88h44" stroke="#bfa0ad" stroke-width="3" stroke-linecap="round"/>
-          <path d="M67 169h51m-45 2v25m39-25v25" stroke="#c8aa94" stroke-width="5" stroke-linecap="round"/>
-          <path d="M79 162h29" stroke="#b99fc7" stroke-width="6" stroke-linecap="round"/>
-          <path d="M269 166h17m-15 3v28m13-28v28" stroke="#c8aa94" stroke-width="4" stroke-linecap="round"/>
-          <path d="M273 160h12" stroke="#bfa4ce" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-        <div class="boot-companion"><img src="./assets/ui/loading-v17/full-character.webp" width="128" height="160" alt="" draggable="false"></div>
-        <span class="boot-spark boot-spark-one">✧</span><span class="boot-spark boot-spark-two">✦</span><span class="boot-spark boot-spark-three">·</span>
+    <link rel="stylesheet" href="/src/styles/index.css" />
+  </head>
+  <body class="is-booting">
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path
+          d="m9 3-.5 2.1-2 .9-1.9-.7-2 3.4 1.5 1.5-.1 2.5L2.5 14l2 3.5 2.1-.6 2 1.2.4 2.4h4l.5-2.3 2-1.1 2.1.6 2-3.5-1.6-1.5v-2.3l1.6-1.5-2-3.5-2.1.6-2-1.1L13 3Z"
+        />
+        <circle cx="11" cy="11.8" r="3.1" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+      </symbol>
+      <symbol id="i-dusk" viewBox="0 0 24 24">
+        <path d="M3 15h18M6 15a6 6 0 0 1 12 0M12 3v3M3.5 7l2 2m13-2-2 2M6 19h12" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" />
+        <path d="M17 3v4m-2-2h4" />
+      </symbol>
+      <symbol id="i-rain" viewBox="0 0 24 24">
+        <path
+          d="M6 14a4 4 0 1 1 .5-8 6 6 0 0 1 11.3 1.7A3.2 3.2 0 1 1 18 14H6ZM7 18l-1 3m7-3-1 3m7-3-1 3"
+        />
+      </symbol>
+      <symbol id="i-snow" viewBox="0 0 24 24">
+        <path
+          d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M3.5 10l4-1-1-4M20.5 14l-4 1 1 4M6.5 19l1-4-4-1M17.5 5l-1 4 4 1"
+        />
+      </symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24">
+        <path d="m11 4-6 5H2v6h3l6 5ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+      </symbol>
+      <symbol id="i-mouse" viewBox="0 0 24 24">
+        <rect x="6" y="2" width="12" height="20" rx="6" />
+        <path d="M12 2v8M6 10h12" />
+      </symbol>
+      <symbol id="i-music" viewBox="0 0 24 24">
+        <path d="M9 18V5l11-2v13M9 9l11-2" />
+        <ellipse cx="5.5" cy="18" rx="3.5" ry="3" />
+        <ellipse cx="16.5" cy="16" rx="3.5" ry="3" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24">
+        <path d="M20 3c0 12-3 17-10 17A7 7 0 0 1 3 13C3 6 9 3 20 3ZM4 20 16 8" />
+      </symbol>
+    </svg>
+    <main inert id="stage" aria-label="可以探索和互动的小屋"></main>
+    <header class="game-hud">
+      <div class="room-brand">
+        <span class="brand-mark"
+          ><svg class="icon"><use href="#i-home" /></svg
+        ></span>
+        <div>
+          <h1>MINIVE小屋<span class="brand-dot">.</span></h1>
+          <p id="room-subtitle" aria-live="polite">留一点时间，给自己</p>
+        </div>
       </div>
-      <h1 class="boot-title">MINIVE小屋<span> .</span></h1>
-      <p class="boot-subtitle">给忙碌的世界，留一小会儿空白。</p>
-      <div class="boot-progress" aria-hidden="true"><span></span></div>
-      <p id="loading-copy" class="boot-copy">正在布置房间，迎接小伙伴…</p>
+      <div class="hud-actions">
+        <span class="weather-status"
+          ><svg class="icon" aria-hidden="true"><use id="hud-weather-icon" href="#i-dusk" /></svg
+          ><span id="hud-weather-name">黄昏</span></span
+        ><button
+          id="open-settings"
+          class="icon-button settings-trigger"
+          aria-label="打开设置"
+          aria-haspopup="dialog"
+          aria-controls="settings-dialog"
+          aria-expanded="false"
+          disabled
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-settings" /></svg>
+        </button>
+      </div>
+    </header>
 
-      <p id="boot-slow" class="boot-slow" hidden>这次准备得稍慢一些，可以继续等一会儿，或重新打开。</p>
-      <p id="boot-error" class="boot-error" role="alert" hidden></p>
-      <a id="retry-loading" class="boot-retry" href="" hidden>重新打开小屋 <span aria-hidden="true">↗</span></a>
-      <noscript><p class="boot-error">请启用浏览器的 JavaScript 后重新打开小屋。</p></noscript>
-    </div>
-    <p class="boot-footer" aria-hidden="true">灯光会亮起，好心情也会。</p>
-  </section>
-  <div class="game-errors"><div id="error" role="alert"></div><div id="feature-error" role="alert"></div></div>
-
-  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title" aria-describedby="settings-intro">
-    <div class="settings-heading"><div><span class="eyebrow">MAKE YOURSELF AT HOME</span><h2 id="settings-title">小屋设置</h2><p id="settings-intro">调成你喜欢的样子。</p></div><button id="close-settings" class="icon-button" aria-label="关闭设置" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
-    <div class="settings-tabs" role="tablist" aria-label="设置分类">
-      <button id="tab-atmosphere" role="tab" aria-selected="true" aria-controls="panel-atmosphere" data-settings-tab="atmosphere"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>氛围</button>
-      <button id="tab-sound" role="tab" aria-selected="false" aria-controls="panel-sound" tabindex="-1" data-settings-tab="sound"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>声音</button>
-      <button id="tab-controls" role="tab" aria-selected="false" aria-controls="panel-controls" tabindex="-1" data-settings-tab="controls"><svg class="icon" aria-hidden="true"><use href="#i-mouse"/></svg>操作</button>
-    </div>
-    <div class="settings-scroll">
-      <div id="panel-atmosphere" role="tabpanel" aria-labelledby="tab-atmosphere" tabindex="0">
-        <section class="settings-group"><div class="group-heading"><h3>窗外的时光</h3><span>选择今天的小天气</span></div>
-          <div class="weather-options" role="group" aria-label="窗外场景">
-            <button data-weather="day" aria-pressed="false"><svg class="icon"><use href="#i-sun"/></svg><span>白天</span></button>
-            <button data-weather="dusk" aria-pressed="true"><svg class="icon"><use href="#i-dusk"/></svg><span>黄昏</span></button>
-            <button data-weather="night" aria-pressed="false"><svg class="icon"><use href="#i-moon"/></svg><span>夜晚</span></button>
-            <button data-weather="rain" aria-pressed="false"><svg class="icon"><use href="#i-rain"/></svg><span>雨天</span></button>
-            <button data-weather="snow" aria-pressed="false"><svg class="icon"><use href="#i-snow"/></svg><span>雪天</span></button>
+    <section
+      id="loading-status"
+      class="boot-screen"
+      aria-label="正在打开MINIVE小屋"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      data-state="loading"
+    >
+      <div class="boot-haze boot-haze-one" aria-hidden="true"></div>
+      <div class="boot-haze boot-haze-two" aria-hidden="true"></div>
+      <div class="boot-content">
+        <p class="boot-eyebrow">A LITTLE MOMENT FOR YOU</p>
+        <div class="boot-illustration" aria-hidden="true">
+          <svg class="boot-room" viewBox="0 0 360 230" fill="none">
+            <defs>
+              <linearGradient
+                id="boot-wall"
+                x1="80"
+                y1="35"
+                x2="270"
+                y2="220"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="#e6d8ed" />
+                <stop offset="1" stop-color="#f3e7ed" />
+              </linearGradient>
+              <linearGradient
+                id="boot-sky"
+                x1="236"
+                y1="48"
+                x2="236"
+                y2="140"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="#c4aecf" />
+                <stop offset="1" stop-color="#efd0bf" />
+              </linearGradient>
+              <radialGradient id="boot-lamp-glow">
+                <stop stop-color="#ffdfa6" stop-opacity=".75" />
+                <stop offset="1" stop-color="#ffdfa6" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="180" cy="213" rx="145" ry="10" fill="#baa4c5" opacity=".13" />
+            <path
+              d="M53 199V70a12 12 0 0 1 6-10l115-42a17 17 0 0 1 12 0l115 42a12 12 0 0 1 6 10v129"
+              fill="url(#boot-wall)"
+            />
+            <path d="M48 202h264" stroke="#c5acaa" stroke-width="7" stroke-linecap="round" />
+            <rect
+              x="217"
+              y="54"
+              width="63"
+              height="81"
+              rx="8"
+              fill="url(#boot-sky)"
+              stroke="#fff7ed"
+              stroke-width="6"
+            />
+            <path d="M248 56v76m-28-38h58" stroke="#fff7ed" stroke-width="3" />
+            <circle cx="262" cy="72" r="5" fill="#fff4da" />
+            <path
+              d="m231 118 7-9 7 9m8 0 6-6 6 6"
+              stroke="#b5a1bd"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M209 55v81m78-81v81"
+              stroke="#f8eee9"
+              stroke-width="9"
+              stroke-linecap="round"
+            />
+            <ellipse cx="183" cy="197" rx="61" ry="9" fill="#bda3cb" opacity=".3" />
+            <ellipse cx="183" cy="193" rx="51" ry="8" fill="#d5c0e0" />
+            <g class="boot-lamp-light">
+              <circle cx="104" cy="115" r="54" fill="url(#boot-lamp-glow)" />
+              <path d="m91 87-19 89h64l-19-89" fill="#ffdda3" opacity=".1" />
+            </g>
+            <path d="M103 56v32" stroke="#b49ba4" stroke-width="3" stroke-linecap="round" />
+            <path d="M83 87a20 20 0 0 1 40 0" fill="#d5b7c5" />
+            <path d="M81 88h44" stroke="#bfa0ad" stroke-width="3" stroke-linecap="round" />
+            <path
+              d="M67 169h51m-45 2v25m39-25v25"
+              stroke="#c8aa94"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <path d="M79 162h29" stroke="#b99fc7" stroke-width="6" stroke-linecap="round" />
+            <path
+              d="M269 166h17m-15 3v28m13-28v28"
+              stroke="#c8aa94"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <path d="M273 160h12" stroke="#bfa4ce" stroke-width="5" stroke-linecap="round" />
+          </svg>
+          <div class="boot-companion">
+            <img
+              src="%BASE_URL%assets/images/loading/full-character.webp"
+              width="128"
+              height="160"
+              alt=""
+              draggable="false"
+            />
           </div>
-          <small id="environment-description" role="status">暖紫暮色 · 远处城市声</small>
-          <select id="environment-select" hidden aria-label="窗外场景"><option value="day">白天</option><option value="dusk" selected>黄昏</option><option value="night">夜晚</option><option value="rain">雨天</option><option value="snow">雪天</option></select>
-        </section>
-        <section class="settings-group"><div class="group-heading"><h3>房间的色彩</h3><span>一点点光，一点点暖意</span></div>
-          <div class="color-presets"><button data-color-preset="warm"><span class="color-swatch swatch-warm"></span>暖杏</button><button data-color-preset="cool"><span class="color-swatch swatch-cool"></span>清蓝</button><button data-color-preset="lavender"><span class="color-swatch swatch-lavender"></span>雾紫</button></div>
-          <label class="volume-label" for="room-brightness">亮度 <output id="room-brightness-value">100%</output></label><input id="room-brightness" type="range" min="60" max="140" value="100">
-          <label class="volume-label" for="room-warmth">冷暖 <output id="room-warmth-value">中性</output></label><input id="room-warmth" type="range" min="-50" max="50" value="0">
-          <div class="tint-row"><label for="room-tint">自选色调</label><input id="room-tint" type="color" value="#b7a0c9" aria-label="环境色调"></div>
-          <label class="volume-label" for="room-tint-strength">色调浓度 <output id="room-tint-value">0%</output></label><input id="room-tint-strength" type="range" min="0" max="60" value="0">
-          <button id="reset-colors" class="text-button">还原当前天气配色</button>
-        </section>
+          <span class="boot-spark boot-spark-one">✧</span
+          ><span class="boot-spark boot-spark-two">✦</span
+          ><span class="boot-spark boot-spark-three">·</span>
+        </div>
+        <h1 class="boot-title">MINIVE小屋<span> .</span></h1>
+        <p class="boot-subtitle">给忙碌的世界，留一小会儿空白。</p>
+        <div class="boot-progress" aria-hidden="true"><span></span></div>
+        <p id="loading-copy" class="boot-copy">正在布置房间，迎接小伙伴…</p>
+
+        <p id="boot-slow" class="boot-slow" hidden>
+          这次准备得稍慢一些，可以继续等一会儿，或重新打开。
+        </p>
+        <p id="boot-error" class="boot-error" role="alert" hidden></p>
+        <a id="retry-loading" class="boot-retry" href="" hidden
+          >重新打开小屋 <span aria-hidden="true">↗</span></a
+        >
+        <noscript><p class="boot-error">请启用浏览器的 JavaScript 后重新打开小屋。</p></noscript>
       </div>
-      <div id="panel-sound" role="tabpanel" aria-labelledby="tab-sound" tabindex="0" hidden>
-        <section class="settings-group"><div class="group-heading"><h3>听见窗外</h3><span>声音随天气轻轻变化</span></div><div class="sound-actions"><button id="audio-enable" aria-pressed="false">环境音：已关闭</button><button id="audio-mute" disabled aria-pressed="false">静音</button></div><label class="volume-label" for="audio-volume">环境音量 <output id="volume-value">35%</output></label><input id="audio-volume" type="range" min="0" max="100" value="35" aria-label="环境音音量"><small id="audio-description" role="status">点击试听，听听小屋的声音。</small><button id="audio-preview" class="text-button">试听环境音 <svg class="icon"><use href="#i-volume"/></svg></button></section>
-        <section class="settings-group"><div class="group-heading"><h3>唱片的音量</h3><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></div><label class="volume-label" for="settings-music-volume">音乐音量 <output id="settings-music-value">45%</output></label><input id="settings-music-volume" type="range" min="0" max="100" value="45"><p class="setting-note">想听音乐时，点击床边的唱片机。<br>在那里挑选曲目，也可以放入自己的 MP3。</p></section>
-      </div>
-      <div id="panel-controls" role="tabpanel" aria-labelledby="tab-controls" tabindex="0" hidden>
-        <section class="settings-group"><div class="group-heading"><h3>自在地逛逛</h3></div><label class="toggle-row" for="autonomy-enable"><span><strong>自主生活</strong><small>静置约20秒后，自行散步、读书或休息<br>点击、拖动或按键时随时接管</small></span><input id="autonomy-enable" type="checkbox" role="switch" checked></label><div class="autonomy-expressions"><p id="automatic-expression-note">自主散步、阅读时，偶尔开心或眨眼；小睡时保持困倦。</p><button id="resume-automatic-expressions" class="quiet-button" type="button" hidden>恢复自主表情</button></div><label class="toggle-row" for="follow"><span><strong>镜头跟随角色</strong><small>散步时，镜头和你一起走</small></span><input id="follow" type="checkbox" role="switch"></label><label class="toggle-row" for="show-hints"><span><strong>操作提示</strong><small>显示简短的新手指引</small></span><input id="show-hints" type="checkbox" role="switch" checked></label></section>
-        <section class="settings-group"><div class="group-heading"><h3>本机保存</h3></div><p id="local-save-note" class="setting-note" role="status">设置和位置会自动保存在此浏览器，刷新后恢复。海报与本地 MP3 也只保存在本机；清除网站数据会移除存档。</p></section><section class="settings-group"><div class="group-heading"><h3>和小屋互动</h3></div><dl class="control-guide"><div><dt><svg class="icon"><use href="#i-mouse"/></svg>点击</dt><dd>地面散步 · 角色换表情<br>椅子读书 · 床上休息 · 唱片机听音乐<br>点击墙上海报，可更换图片</dd></div><div><dt><svg class="icon"><use href="#i-mouse"/></svg>左键拖动</dt><dd>旋转视角</dd></div><div><dt><svg class="icon"><use href="#i-mouse"/></svg>右键拖动</dt><dd>平移视角</dd></div><div><dt><svg class="icon"><use href="#i-mouse"/></svg>滚轮滚动</dt><dd>缩放视角，拉近或拉远</dd></div><div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>控制行走，方向键也可以</dd></div><div><dt><kbd>Esc</kbd></dt><dd>收起菜单，或起身 / 起床</dd></div></dl><button id="reset-view" class="full-button">回到房间全景 <svg class="icon"><use href="#i-arrow"/></svg></button></section>
-      </div>
+      <p class="boot-footer" aria-hidden="true">灯光会亮起，好心情也会。</p>
+    </section>
+    <div class="game-errors">
+      <div id="error" role="alert"></div>
+      <div id="feature-error" role="alert"></div>
     </div>
-    <footer class="settings-footer"><span class="warm-dot"></span>不赶时间，慢慢来。</footer>
-  </dialog>
 
-  <div id="welcome-hint" class="welcome-hint" hidden><span class="welcome-title">小屋里，随心一点。</span><span><svg class="icon"><use href="#i-mouse"/></svg>点击地面散步，点击物品互动</span><span class="desktop-instruction"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>也可以走走</span></div>
-  <div id="pose-context" class="pose-context" hidden><span class="pose-dot"></span><span id="pose-context-copy">安静读一会儿书</span><button id="leave-furniture" disabled>起身 / 起床</button></div>
-  <button id="now-playing" class="now-playing" hidden aria-label="查看正在播放的音乐"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span><span><small>正在播放</small><span id="now-playing-title"></span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-  <div id="expression-wheel" class="expression-wheel" role="menu" aria-label="角色环形表情菜单" hidden></div>
-  <div id="sleep-zzz" class="sleep-zzz" role="img" aria-label="角色正在睡觉" hidden><span>Z</span><span>z</span><span>z</span></div>
-  <div id="hover-hint" hidden></div><div id="interaction-message" role="status" hidden></div>
+    <dialog
+      id="settings-dialog"
+      class="settings-dialog"
+      aria-labelledby="settings-title"
+      aria-describedby="settings-intro"
+    >
+      <div class="settings-heading">
+        <div>
+          <span class="eyebrow">MAKE YOURSELF AT HOME</span>
+          <h2 id="settings-title">小屋设置</h2>
+          <p id="settings-intro">调成你喜欢的样子。</p>
+        </div>
+        <button id="close-settings" class="icon-button" aria-label="关闭设置" autofocus>
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div class="settings-tabs" role="tablist" aria-label="设置分类">
+        <button
+          id="tab-atmosphere"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-atmosphere"
+          data-settings-tab="atmosphere"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-leaf" /></svg>氛围
+        </button>
+        <button
+          id="tab-sound"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-sound"
+          tabindex="-1"
+          data-settings-tab="sound"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-volume" /></svg>声音
+        </button>
+        <button
+          id="tab-controls"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-controls"
+          tabindex="-1"
+          data-settings-tab="controls"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-mouse" /></svg>操作
+        </button>
+      </div>
+      <div class="settings-scroll">
+        <div id="panel-atmosphere" role="tabpanel" aria-labelledby="tab-atmosphere" tabindex="0">
+          <section class="settings-group">
+            <div class="group-heading">
+              <h3>窗外的时光</h3>
+              <span>选择今天的小天气</span>
+            </div>
+            <div class="weather-options" role="group" aria-label="窗外场景">
+              <button data-weather="day" aria-pressed="false">
+                <svg class="icon"><use href="#i-sun" /></svg><span>白天</span>
+              </button>
+              <button data-weather="dusk" aria-pressed="true">
+                <svg class="icon"><use href="#i-dusk" /></svg><span>黄昏</span>
+              </button>
+              <button data-weather="night" aria-pressed="false">
+                <svg class="icon"><use href="#i-moon" /></svg><span>夜晚</span>
+              </button>
+              <button data-weather="rain" aria-pressed="false">
+                <svg class="icon"><use href="#i-rain" /></svg><span>雨天</span>
+              </button>
+              <button data-weather="snow" aria-pressed="false">
+                <svg class="icon"><use href="#i-snow" /></svg><span>雪天</span>
+              </button>
+            </div>
+            <small id="environment-description" role="status">暖紫暮色 · 远处城市声</small>
+            <select id="environment-select" hidden aria-label="窗外场景">
+              <option value="day">白天</option>
+              <option value="dusk" selected>黄昏</option>
+              <option value="night">夜晚</option>
+              <option value="rain">雨天</option>
+              <option value="snow">雪天</option>
+            </select>
+          </section>
+          <section class="settings-group">
+            <div class="group-heading">
+              <h3>房间的色彩</h3>
+              <span>一点点光，一点点暖意</span>
+            </div>
+            <div class="color-presets">
+              <button data-color-preset="warm">
+                <span class="color-swatch swatch-warm"></span>暖杏</button
+              ><button data-color-preset="cool">
+                <span class="color-swatch swatch-cool"></span>清蓝</button
+              ><button data-color-preset="lavender">
+                <span class="color-swatch swatch-lavender"></span>雾紫
+              </button>
+            </div>
+            <label class="volume-label" for="room-brightness"
+              >亮度 <output id="room-brightness-value">100%</output></label
+            ><input id="room-brightness" type="range" min="60" max="140" value="100" />
+            <label class="volume-label" for="room-warmth"
+              >冷暖 <output id="room-warmth-value">中性</output></label
+            ><input id="room-warmth" type="range" min="-50" max="50" value="0" />
+            <div class="tint-row">
+              <label for="room-tint">自选色调</label
+              ><input id="room-tint" type="color" value="#b7a0c9" aria-label="环境色调" />
+            </div>
+            <label class="volume-label" for="room-tint-strength"
+              >色调浓度 <output id="room-tint-value">0%</output></label
+            ><input id="room-tint-strength" type="range" min="0" max="60" value="0" />
+            <button id="reset-colors" class="text-button">还原当前天气配色</button>
+          </section>
+        </div>
+        <div id="panel-sound" role="tabpanel" aria-labelledby="tab-sound" tabindex="0" hidden>
+          <section class="settings-group">
+            <div class="group-heading">
+              <h3>听见窗外</h3>
+              <span>声音随天气轻轻变化</span>
+            </div>
+            <div class="sound-actions">
+              <button id="audio-enable" aria-pressed="false">环境音：已关闭</button
+              ><button id="audio-mute" disabled aria-pressed="false">静音</button>
+            </div>
+            <label class="volume-label" for="audio-volume"
+              >环境音量 <output id="volume-value">35%</output></label
+            ><input
+              id="audio-volume"
+              type="range"
+              min="0"
+              max="100"
+              value="35"
+              aria-label="环境音音量"
+            /><small id="audio-description" role="status">点击试听，听听小屋的声音。</small
+            ><button id="audio-preview" class="text-button">
+              试听环境音 <svg class="icon"><use href="#i-volume" /></svg>
+            </button>
+          </section>
+          <section class="settings-group">
+            <div class="group-heading">
+              <h3>唱片的音量</h3>
+              <svg class="icon" aria-hidden="true"><use href="#i-music" /></svg>
+            </div>
+            <label class="volume-label" for="settings-music-volume"
+              >音乐音量 <output id="settings-music-value">45%</output></label
+            ><input id="settings-music-volume" type="range" min="0" max="100" value="45" />
+            <p class="setting-note">
+              想听音乐时，点击床边的唱片机。<br />在那里挑选曲目，也可以放入自己的 MP3。
+            </p>
+          </section>
+        </div>
+        <div id="panel-controls" role="tabpanel" aria-labelledby="tab-controls" tabindex="0" hidden>
+          <section class="settings-group">
+            <div class="group-heading"><h3>自在地逛逛</h3></div>
+            <label class="toggle-row" for="autonomy-enable"
+              ><span
+                ><strong>自主生活</strong
+                ><small
+                  >静置约20秒后，自行散步、读书或休息<br />点击、拖动或按键时随时接管</small
+                ></span
+              ><input id="autonomy-enable" type="checkbox" role="switch" checked
+            /></label>
+            <div class="autonomy-expressions">
+              <p id="automatic-expression-note">
+                自主散步、阅读时，偶尔开心或眨眼；小睡时保持困倦。
+              </p>
+              <button id="resume-automatic-expressions" class="quiet-button" type="button" hidden>
+                恢复自主表情
+              </button>
+            </div>
+            <label class="toggle-row" for="follow"
+              ><span><strong>镜头跟随角色</strong><small>散步时，镜头和你一起走</small></span
+              ><input id="follow" type="checkbox" role="switch" /></label
+            ><label class="toggle-row" for="show-hints"
+              ><span><strong>操作提示</strong><small>显示简短的新手指引</small></span
+              ><input id="show-hints" type="checkbox" role="switch" checked
+            /></label>
+          </section>
+          <section class="settings-group">
+            <div class="group-heading"><h3>本机保存</h3></div>
+            <p id="local-save-note" class="setting-note" role="status">
+              设置和位置会自动保存在此浏览器，刷新后恢复。海报与本地 MP3
+              也只保存在本机；清除网站数据会移除存档。
+            </p>
+          </section>
+          <section class="settings-group">
+            <div class="group-heading"><h3>和小屋互动</h3></div>
+            <dl class="control-guide">
+              <div>
+                <dt>
+                  <svg class="icon"><use href="#i-mouse" /></svg>点击
+                </dt>
+                <dd>
+                  地面散步 · 角色换表情<br />椅子读书 · 床上休息 · 唱片机听音乐<br />点击墙上海报，可更换图片
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <svg class="icon"><use href="#i-mouse" /></svg>左键拖动
+                </dt>
+                <dd>旋转视角</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg class="icon"><use href="#i-mouse" /></svg>右键拖动
+                </dt>
+                <dd>平移视角</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg class="icon"><use href="#i-mouse" /></svg>滚轮滚动
+                </dt>
+                <dd>缩放视角，拉近或拉远</dd>
+              </div>
+              <div>
+                <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt>
+                <dd>控制行走，方向键也可以</dd>
+              </div>
+              <div>
+                <dt><kbd>Esc</kbd></dt>
+                <dd>收起菜单，或起身 / 起床</dd>
+              </div>
+            </dl>
+            <button id="reset-view" class="full-button">
+              回到房间全景 <svg class="icon"><use href="#i-arrow" /></svg>
+            </button>
+          </section>
+        </div>
+      </div>
+      <footer class="settings-footer"><span class="warm-dot"></span>不赶时间，慢慢来。</footer>
+    </dialog>
 
-  <section id="music-panel" class="music-panel" role="dialog" aria-labelledby="music-panel-title" hidden>
-    <div class="music-heading"><div><div class="caption">A LITTLE MUSIC, A LITTLE PEACE</div><h2 id="music-panel-title">小屋唱片机</h2></div><button id="music-close" class="icon-button" aria-label="收起唱片机面板"><svg class="icon"><use href="#i-close"/></svg></button></div>
-    <div class="music-cover"><div class="vinyl-art"><span>♪</span></div></div>
-    <h3 id="music-title">窗边小调 · 测试曲</h3><p id="music-artist">本项目原创合成示例</p><select id="music-tracks" aria-label="唱片机播放列表" size="3"></select>
-    <div class="music-transport"><button id="music-prev" aria-label="上一首">上一首</button><button id="music-play" aria-pressed="false">播放</button><button id="music-next" aria-label="下一首">下一首</button></div>
-    <label for="music-seek" class="volume-label">播放进度 <output id="music-time">0:00 / 0:00</output></label><input id="music-seek" type="range" min="0" max="1000" value="0">
-    <label for="music-volume" class="volume-label">音乐音量 <output id="music-volume-value">45%</output></label><input id="music-volume" type="range" min="0" max="100" value="45"><label class="check"><input id="music-loop" type="checkbox"> 单曲循环</label>
-    <label class="file-button" for="music-files">放入自己的 MP3<input id="music-files" type="file" accept=".mp3,audio/mpeg" multiple></label><small>支持多选，MP3 仅保存在此浏览器，刷新后可继续选择播放。</small><div id="music-error" role="alert"></div>
-  </section><audio id="music-audio" preload="metadata"></audio>
-
-  <dialog id="poster-dialog" class="poster-dialog" aria-labelledby="poster-title" aria-describedby="poster-help">
-    <div class="poster-heading"><div><span class="eyebrow">换一张喜欢的画</span><h2 id="poster-title">更换海报</h2></div><button id="poster-close" class="icon-button" aria-label="关闭海报编辑"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
-    <div class="poster-scroll">
-      <div class="poster-preview-stage"><canvas id="poster-preview" role="img" aria-label="图片在画框中的预览" tabindex="0" hidden></canvas><div id="poster-placeholder" class="poster-placeholder"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></svg><span>原有装饰画</span></div></div>
-      <span id="poster-file-name" class="poster-file-name">原有装饰画</span>
-      <button id="poster-choose" class="poster-choose" autofocus>选择本地图片</button><input id="poster-file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
-      <div class="poster-layout" role="group" aria-label="画框显示方式"><button data-poster-layout="auto" aria-pressed="true">画框适应图片</button><button data-poster-layout="fixed" aria-pressed="false">保留原画框</button></div>
-      <div id="poster-fixed-options" hidden><div class="poster-fit" role="group" aria-label="图片显示方式"><button data-poster-fit="cover" aria-pressed="true">铺满画框</button><button data-poster-fit="contain" aria-pressed="false">完整显示</button></div></div>
-      <p id="poster-drag-hint" class="poster-note">拖动预览，可以调整裁剪位置。</p>
-      <p id="poster-help" class="poster-note">JPG、PNG、WebP · 最大 20 MB<br>图片只保存在当前浏览器，不会上传。</p>
-      <div id="poster-status" class="poster-message" role="status"></div><div id="poster-error" class="poster-message" role="alert"></div>
+    <div id="welcome-hint" class="welcome-hint" hidden>
+      <span class="welcome-title">小屋里，随心一点。</span
+      ><span
+        ><svg class="icon"><use href="#i-mouse" /></svg>点击地面散步，点击物品互动</span
+      ><span class="desktop-instruction"
+        ><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>也可以走走</span
+      >
     </div>
-    <footer class="poster-footer"><button id="poster-reset" class="text-button">恢复原图</button><div class="poster-footer-actions"><button id="poster-cancel">取消</button><button id="poster-apply" disabled>应用到海报</button></div></footer>
-  </dialog>
+    <div id="pose-context" class="pose-context" hidden>
+      <span class="pose-dot"></span><span id="pose-context-copy">安静读一会儿书</span
+      ><button id="leave-furniture" disabled>起身 / 起床</button>
+    </div>
+    <button id="now-playing" class="now-playing" hidden aria-label="查看正在播放的音乐">
+      <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span
+      ><span><small>正在播放</small><span id="now-playing-title"></span></span
+      ><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+    </button>
+    <div
+      id="expression-wheel"
+      class="expression-wheel"
+      role="menu"
+      aria-label="角色环形表情菜单"
+      hidden
+    ></div>
+    <div id="sleep-zzz" class="sleep-zzz" role="img" aria-label="角色正在睡觉" hidden>
+      <span>Z</span><span>z</span><span>z</span>
+    </div>
+    <div id="hover-hint" hidden></div>
+    <div id="interaction-message" role="status" hidden></div>
 
-  <div id="legacy-controls" hidden inert aria-hidden="true"><button id="open-emotions" tabindex="-1">换个表情</button><button id="open-music" tabindex="-1">打开唱片机</button><small id="expression-description"></small><select id="expression-select"><option value="default">默认</option><option value="happy">开心</option><option value="wink">眨眼</option><option value="sleepy">困倦</option><option value="surprised">惊讶</option></select><input id="show-head" type="checkbox" checked><input id="show-chair" type="checkbox" checked><input id="colliders" type="checkbox"><input id="standing-tail" type="checkbox" checked><input id="root-fix" type="checkbox" checked><input id="contact-fix" type="checkbox" checked><div id="status"></div></div>
-  <script type="module" data-game-entry src="./game-v15.js?v=180cb2ee84b43011"></script>
-</body>
+    <section
+      id="music-panel"
+      class="music-panel"
+      role="dialog"
+      aria-labelledby="music-panel-title"
+      hidden
+    >
+      <div class="music-heading">
+        <div>
+          <div class="caption">A LITTLE MUSIC, A LITTLE PEACE</div>
+          <h2 id="music-panel-title">小屋唱片机</h2>
+        </div>
+        <button id="music-close" class="icon-button" aria-label="收起唱片机面板">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div class="music-cover">
+        <div class="vinyl-art"><span>♪</span></div>
+      </div>
+      <h3 id="music-title">窗边小调 · 测试曲</h3>
+      <p id="music-artist">本项目原创合成示例</p>
+      <select id="music-tracks" aria-label="唱片机播放列表" size="3"></select>
+      <div class="music-transport">
+        <button id="music-prev" aria-label="上一首">上一首</button
+        ><button id="music-play" aria-pressed="false">播放</button
+        ><button id="music-next" aria-label="下一首">下一首</button>
+      </div>
+      <label for="music-seek" class="volume-label"
+        >播放进度 <output id="music-time">0:00 / 0:00</output></label
+      ><input id="music-seek" type="range" min="0" max="1000" value="0" />
+      <label for="music-volume" class="volume-label"
+        >音乐音量 <output id="music-volume-value">45%</output></label
+      ><input id="music-volume" type="range" min="0" max="100" value="45" /><label class="check"
+        ><input id="music-loop" type="checkbox" /> 单曲循环</label
+      >
+      <label class="file-button" for="music-files"
+        >放入自己的 MP3<input
+          id="music-files"
+          type="file"
+          accept=".mp3,audio/mpeg"
+          multiple /></label
+      ><small>支持多选，MP3 仅保存在此浏览器，刷新后可继续选择播放。</small>
+      <div id="music-error" role="alert"></div>
+    </section>
+    <audio id="music-audio" preload="metadata"></audio>
+
+    <dialog
+      id="poster-dialog"
+      class="poster-dialog"
+      aria-labelledby="poster-title"
+      aria-describedby="poster-help"
+    >
+      <div class="poster-heading">
+        <div>
+          <span class="eyebrow">换一张喜欢的画</span>
+          <h2 id="poster-title">更换海报</h2>
+        </div>
+        <button id="poster-close" class="icon-button" aria-label="关闭海报编辑">
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div class="poster-scroll">
+        <div class="poster-preview-stage">
+          <canvas
+            id="poster-preview"
+            role="img"
+            aria-label="图片在画框中的预览"
+            tabindex="0"
+            hidden
+          ></canvas>
+          <div id="poster-placeholder" class="poster-placeholder">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <circle cx="8" cy="8" r="1.5" />
+              <path d="m3 17 5-5 4 4 4-6 5 7" /></svg
+            ><span>原有装饰画</span>
+          </div>
+        </div>
+        <span id="poster-file-name" class="poster-file-name">原有装饰画</span>
+        <button id="poster-choose" class="poster-choose" autofocus>选择本地图片</button
+        ><input
+          id="poster-file"
+          type="file"
+          accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+          hidden
+        />
+        <div class="poster-layout" role="group" aria-label="画框显示方式">
+          <button data-poster-layout="auto" aria-pressed="true">画框适应图片</button
+          ><button data-poster-layout="fixed" aria-pressed="false">保留原画框</button>
+        </div>
+        <div id="poster-fixed-options" hidden>
+          <div class="poster-fit" role="group" aria-label="图片显示方式">
+            <button data-poster-fit="cover" aria-pressed="true">铺满画框</button
+            ><button data-poster-fit="contain" aria-pressed="false">完整显示</button>
+          </div>
+        </div>
+        <p id="poster-drag-hint" class="poster-note">拖动预览，可以调整裁剪位置。</p>
+        <p id="poster-help" class="poster-note">
+          JPG、PNG、WebP · 最大 20 MB<br />图片只保存在当前浏览器，不会上传。
+        </p>
+        <div id="poster-status" class="poster-message" role="status"></div>
+        <div id="poster-error" class="poster-message" role="alert"></div>
+      </div>
+      <footer class="poster-footer">
+        <button id="poster-reset" class="text-button">恢复原图</button>
+        <div class="poster-footer-actions">
+          <button id="poster-cancel">取消</button
+          ><button id="poster-apply" disabled>应用到海报</button>
+        </div>
+      </footer>
+    </dialog>
+
+    <div id="legacy-controls" hidden inert aria-hidden="true">
+      <button id="open-emotions" tabindex="-1">换个表情</button
+      ><button id="open-music" tabindex="-1">打开唱片机</button
+      ><small id="expression-description"></small
+      ><select id="expression-select">
+        <option value="default">默认</option>
+        <option value="happy">开心</option>
+        <option value="wink">眨眼</option>
+        <option value="sleepy">困倦</option>
+        <option value="surprised">惊讶</option></select
+      ><input id="show-head" type="checkbox" checked /><input
+        id="show-chair"
+        type="checkbox"
+        checked
+      /><input id="colliders" type="checkbox" /><input
+        id="standing-tail"
+        type="checkbox"
+        checked
+      /><input id="root-fix" type="checkbox" checked /><input
+        id="contact-fix"
+        type="checkbox"
+        checked
+      />
+      <div id="status"></div>
+    </div>
+    <script type="module" data-game-entry src="/src/main.js"></script>
+  </body>
 </html>

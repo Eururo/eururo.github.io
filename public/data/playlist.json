@@ -1,0 +1,10 @@
+{
+  "tracks": [
+    {
+      "id": "window-melody-demo",
+      "title": "窗边小调 · 测试曲",
+      "artist": "本项目原创合成示例",
+      "src": "assets/audio/music/window-melody-demo.mp3"
+    }
+  ]
+}
