@@ -1,0 +1,110 @@
+{
+  "reading": {
+    "anchor": [
+      3.6264847326278686,
+      0,
+      -12.23744547367096
+    ],
+    "yaw": -1.5707963267948966,
+    "local_bounds_min": [
+      -1.1702420711517334,
+      -1.1511235237121582,
+      0.7375783920288086
+    ],
+    "local_bounds_max": [
+      1.2977497577667236,
+      1.5184121131896973,
+      3.887871742248535
+    ]
+  },
+  "side_lying": {
+    "anchor": [
+      16.554502322673798,
+      0,
+      -11.745735677480697
+    ],
+    "yaw": 1.5707963267948966,
+    "local_bounds_min": [
+      -0.7199999690055847,
+      -0.9962895512580872,
+      0.6353543400764465
+    ],
+    "local_bounds_max": [
+      2.4838500022888184,
+      1.8334022760391235,
+      3.177833080291748
+    ]
+  },
+  "pillow": {
+    "center": [
+      16.50364112854004,
+      13.179526901245117,
+      0.7632091054916381
+    ],
+    "size": [
+      1.55,
+      1.1,
+      0.26770953369140627
+    ]
+  },
+  "pose_settings": {
+    "Reading": {
+      "root_offset": [
+        0,
+        0,
+        0.506
+      ],
+      "head_pitch_degrees": 20,
+      "arms_match_standing": true,
+      "feet_on_ground": false,
+      "lower_leg_rigid_tilt_degrees": 90,
+      "lower_leg_forward_shift": 0.24,
+      "tail_chair_intersection_allowed": true,
+      "buttock_patch_center": [
+        0.026580944524721543,
+        0.14997116805897379,
+        0.2399999999999991
+      ],
+      "buttock_contact_base": 0.24,
+      "note": "Horizontal straight legs; broad buttock contact centered on cushion. Tail-chair clipping is explicitly allowed.",
+      "rounded_hip_topology": true,
+      "buttock_contact_vertices": 135,
+      "tail_head_intersection_allowed": true,
+      "original_belly_projection": true,
+      "ellipsoid_removed": true,
+      "bounded_local_fairing": true,
+      "bottom_rim_volume_preserving_fairing": true,
+      "continuous_underside_surface_fairing": true,
+      "tail_root_reference_restored": true,
+      "tail_neck_curved_and_narrowed": true,
+      "tail_underside_tucked": true,
+      "left_buttock_matches_right": true,
+      "local_glute_groove_rebuilt": true,
+      "lower_tail_to_glute_arc": true
+    },
+    "SideLying": {
+      "root_offset": [
+        0.0,
+        0.0,
+        0.49397018551826477
+      ],
+      "head_roll_degrees": 45,
+      "arms": {
+        "L": {
+          "forward": 65,
+          "down": 65,
+          "front_shift": 0.6,
+          "vertical_shift": 0.1
+        },
+        "R": {
+          "forward": 85,
+          "down": 65,
+          "front_shift": 0.6,
+          "vertical_shift": 0.04970872402191162
+        }
+      },
+      "tail_twist": 55,
+      "tail_back_shift": 0.2
+    }
+  }
+}

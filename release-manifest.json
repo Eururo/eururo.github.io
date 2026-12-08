@@ -1,0 +1,231 @@
+{
+  "name": "MINIVE room",
+  "version": "local-session-v22",
+  "source_game_commit": "6942452",
+  "packaged_on": "2026-12-08",
+  "entry": "index.html",
+  "static_only": true,
+  "copied_runtime_files": 49,
+  "files": {
+    ".gitattributes": {
+      "bytes": 90,
+      "sha256": "a53688c10a2073e7395f81ad6b5b880068e47aabba9c43c9cfd9e63cfbbb4eb5"
+    },
+    ".nojekyll": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "assets/environments/hills-v2/day.webp": {
+      "bytes": 67416,
+      "sha256": "04671994a4bea36e6153cf5dde54ad93b64c71f2b30069f8260d816dd97be9a1"
+    },
+    "assets/environments/hills-v2/dusk.webp": {
+      "bytes": 107716,
+      "sha256": "e32722d792d0eae95f500ca40962b3bb31bb30173cd838420d6d50009b7ddf4b"
+    },
+    "assets/environments/hills-v2/night.webp": {
+      "bytes": 110402,
+      "sha256": "9b40608f060cd25a56de78cca14ec3834ced1bad6ceb369fe7b0b63b839037ac"
+    },
+    "assets/environments/hills-v2/rain.webp": {
+      "bytes": 96696,
+      "sha256": "9b9522c18bc382b3075abfb5afb59af165f418ebe87949dbf79b31e26e5c64e8"
+    },
+    "assets/environments/hills-v2/snow.webp": {
+      "bytes": 105568,
+      "sha256": "718211193b1292400cb89e29ce9c7591e65bec5aebbef140ae482705daefea78"
+    },
+    "assets/expressions/happy.ktx2": {
+      "bytes": 191148,
+      "sha256": "82d686934d9babf867e395793cefd0c50c951546f4c53766db00888a5f56724a"
+    },
+    "assets/expressions/sleepy.ktx2": {
+      "bytes": 187478,
+      "sha256": "42828b325a8dbd45acaf060db3b10c0c66c2e562f56dfed4f691e5626edb6550"
+    },
+    "assets/expressions/surprised.ktx2": {
+      "bytes": 192301,
+      "sha256": "9736a8f3a7998e41b825440bb9e3f65086e1d6c3d72cbafc0808a72a1b07f17a"
+    },
+    "assets/expressions/wink.ktx2": {
+      "bytes": 196677,
+      "sha256": "415a58badf85f22e9e2b6a1a588d2b58a21e3fc3b21bee522733a6d7825c4c8c"
+    },
+    "assets/music/playlist.json": {
+      "bytes": 211,
+      "sha256": "5c539fb30a486963359ec4351abf4679950eb7c623fd1bde00a8471e43f3569a"
+    },
+    "assets/music/window-melody-demo.mp3": {
+      "bytes": 545018,
+      "sha256": "c9bfe2b6f90e322b6feacb495ce6dbb4677acbf1cd96e2071cab8ce23aede27a"
+    },
+    "assets/runtime-v15/48ba48b69908b4aeae09bfba.ktx2": {
+      "bytes": 61242,
+      "sha256": "48ba48b69908b4aeae09bfbadd6443a3b6daba998b0401460328533796df2f9d"
+    },
+    "assets/runtime-v15/49bd8f6a8cc389c9c207b9e5.ktx2": {
+      "bytes": 348211,
+      "sha256": "49bd8f6a8cc389c9c207b9e566d03d46740304aafebd2d5d24a107cf34be5b5d"
+    },
+    "assets/runtime-v15/572bd3aeffedf15fdc57a1a5.ktx2": {
+      "bytes": 212197,
+      "sha256": "572bd3aeffedf15fdc57a1a50208788ea66b07087ef758ab0d7dc0f6a833e167"
+    },
+    "assets/runtime-v15/7088b9f582c0f47f756516ea.ktx2": {
+      "bytes": 278849,
+      "sha256": "7088b9f582c0f47f756516ea661332f5318964f67966cc310394d1eb468ad05b"
+    },
+    "assets/runtime-v15/7d1482e67441f0e1c924bb97.ktx2": {
+      "bytes": 335626,
+      "sha256": "7d1482e67441f0e1c924bb9709b4a0f6752217a1403d52e7ff565e284b6e0598"
+    },
+    "assets/runtime-v15/90eba32ab43eaec13b79a94a.ktx2": {
+      "bytes": 61242,
+      "sha256": "90eba32ab43eaec13b79a94a4f43fbaf4ed366667a54d38614fb7021d67a0eb6"
+    },
+    "assets/runtime-v15/a38cd48b3f0c9767fd117e6c.ktx2": {
+      "bytes": 60496,
+      "sha256": "a38cd48b3f0c9767fd117e6c2c71b4878bc447851ea5035ad4e2a03c490400b6"
+    },
+    "assets/runtime-v15/a63aa3ed3fbeb80927892310.ktx2": {
+      "bytes": 16774,
+      "sha256": "a63aa3ed3fbeb8092789231069dfb484175a6669a5189644236e945afb545a23"
+    },
+    "assets/runtime-v15/c3c509d9ff99802bcca03c32.ktx2": {
+      "bytes": 284366,
+      "sha256": "c3c509d9ff99802bcca03c324ca8fd841bb95e60fe112ee85268ef19b367e038"
+    },
+    "assets/runtime-v15/c6000c19adecb37f1aed0aab.ktx2": {
+      "bytes": 42057,
+      "sha256": "c6000c19adecb37f1aed0aab23f9d90a89f178e03ea34378b4bfac356ceaba30"
+    },
+    "assets/runtime-v15/f0a8771322a845f9cf308eb7.ktx2": {
+      "bytes": 60496,
+      "sha256": "f0a8771322a845f9cf308eb75e8bf2b7257a2c95bf678c5c6845ad61afdf62e2"
+    },
+    "assets/runtime-v15/fc301a881ff4908bac34bdd1.ktx2": {
+      "bytes": 212197,
+      "sha256": "fc301a881ff4908bac34bdd1ee524b271342a8fe778a9e4e893e59ead057002d"
+    },
+    "assets/runtime-v15/poses.glb": {
+      "bytes": 1080980,
+      "sha256": "bbf1051505b7171da8387d97804114fc00f0f7e4e5c9ec61e95af07c6844b2b7"
+    },
+    "assets/runtime-v15/room.glb": {
+      "bytes": 986984,
+      "sha256": "688ad8a9cea6c76d4bdc61596ff2b8aa6868394accfe6d6a447cb6958e44f6e7"
+    },
+    "assets/runtime-v15/supine.glb": {
+      "bytes": 639508,
+      "sha256": "8423efd66f06c3e4d59815d1cd8685d4e0f14dac4cbf1c30fa3ea27da93ba409"
+    },
+    "assets/runtime-v15/tail-before.glb": {
+      "bytes": 291448,
+      "sha256": "bf41113b24b1f662410eda77306e90cc4dd03b817c33b25f30715301b33fc804"
+    },
+    "assets/runtime-v15/tail-contact.glb": {
+      "bytes": 290412,
+      "sha256": "14cf46b0f4155174953945d4e2d171c718e63dd4cc2cf372a60a0aa82981ca67"
+    },
+    "assets/runtime-v15/tail-fixed.glb": {
+      "bytes": 290540,
+      "sha256": "48d48de18e45b0478e4d6b70dfcdbb696e9baa3c3370603a9f51fc8b30a3cff0"
+    },
+    "assets/runtime-v15/walk.glb": {
+      "bytes": 1588416,
+      "sha256": "06373456aeae12188dbe99406ee5dbc1b1b227459e287fae4da04365b8ef3dd7"
+    },
+    "assets/ui/emotions-v4/default.webp": {
+      "bytes": 14200,
+      "sha256": "85edfe0de54616f34addb7e98c894ca7e6d1cc52f157413c875717ae03545a82"
+    },
+    "assets/ui/emotions-v4/happy.webp": {
+      "bytes": 13634,
+      "sha256": "fda4cd78a3599d3cb940f37259c5d09681b3dbebc646c013e41c15090533d565"
+    },
+    "assets/ui/emotions-v4/sleepy.webp": {
+      "bytes": 13416,
+      "sha256": "5ea057a2e65ff94c3a8878aa91b5b64a4263914dc61576b01e8561a764f793bd"
+    },
+    "assets/ui/emotions-v4/surprised.webp": {
+      "bytes": 13752,
+      "sha256": "14e77a157a8d8072cbee1056d668b16067eb55656d2b6026b55f4c97152462c7"
+    },
+    "assets/ui/emotions-v4/wink.webp": {
+      "bytes": 13862,
+      "sha256": "5a19fc00e3c2b2714aad2fa2a15aa6ebf4999d466a713ceae4a4b1bc4f4750a7"
+    },
+    "assets/ui/loading-v17/full-character.webp": {
+      "bytes": 23092,
+      "sha256": "45c6fadbdef4ec924a2bff471ff5a871d8ac664916ac2ce7b743a30e74922f8d"
+    },
+    "boot-screen.css": {
+      "bytes": 5736,
+      "sha256": "e868b1091e932e3d274f2f1f2c00f4d6caeed692cc6b09ed3901e59dd3e61345"
+    },
+    "game-shell.css": {
+      "bytes": 17822,
+      "sha256": "28a679aff5078909e5ba959ec107199ec1c56d4e4e61b2b53524788269159a80"
+    },
+    "game-ui.css": {
+      "bytes": 5672,
+      "sha256": "50140662c656765bb0fc8fc893e14ec44831929d624b0cc89ab126e419eb31ae"
+    },
+    "game-v15.js": {
+      "bytes": 889596,
+      "sha256": "180cb2ee84b4301188463aa7af3110481a0a01df13a2a4515da91eba016ecfd0"
+    },
+    "index.html": {
+      "bytes": 22921,
+      "sha256": "e6a058ae2a20534c5a321384f316fed92f0be9f98fe1e3e70dc616e536e83f55"
+    },
+    "licenses/basis-universal-LICENSE.txt": {
+      "bytes": 11347,
+      "sha256": "065fcf48d6af21c0b75e23be5ed5753aee75c892e1c2cf178fa6736305614a5c"
+    },
+    "licenses/ktx-parse-LICENSE.txt": {
+      "bytes": 1078,
+      "sha256": "79847431f9ecef9cf399085cb863452e71a6dab99738f4f0c1ea06c6484b5692"
+    },
+    "licenses/meshoptimizer-LICENSE.txt": {
+      "bytes": 1079,
+      "sha256": "f03037ca7bad1e3eb7f4a63fa6084a8baabd5ba30d3c239a9a7f35705d873e26"
+    },
+    "loading-screen.js": {
+      "bytes": 2481,
+      "sha256": "418e207612e11968dba28f3095a290de52b555cdf16bb2509e7f9faee8d00c9b"
+    },
+    "pose_fit_layout.json": {
+      "bytes": 2736,
+      "sha256": "d03f1a8c6a4c816665c7086b73de311ecb04d455f07ce68a70dc6f093905eafd"
+    },
+    "poster-ui.css": {
+      "bytes": 3668,
+      "sha256": "d0146606e17295e4c8c4ccead2b8ce3d3ca205aa51e3f9f2cb24a3bfdb749350"
+    },
+    "README.md": {
+      "bytes": 5194,
+      "sha256": "70fd7ee550abf838c6d348d441c802daa9fcdd12aa8b6d76aeceaad20da5181d"
+    },
+    "room-ui.css": {
+      "bytes": 3666,
+      "sha256": "6834ae42bb748026549aa290099c7af26d015743af41e7f8a33b887b0f6c69f2"
+    },
+    "room_bed_cleanup_v19_meta.json": {
+      "bytes": 7058,
+      "sha256": "c4adad189812a74e14cbbbdce6fbcd9613a153d9377619654e6979317293f462"
+    },
+    "vendor/three/examples/jsm/libs/basis/basis_transcoder.js": {
+      "bytes": 57529,
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+    },
+    "vendor/three/examples/jsm/libs/basis/basis_transcoder.wasm": {
+      "bytes": 527333,
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+    },
+    "vendor/three/LICENSE": {
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    }
+  }
+}

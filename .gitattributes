@@ -1,0 +1,2 @@
+# Publish actual runtime files; do not turn them into Git LFS pointers.
+* -text -filter

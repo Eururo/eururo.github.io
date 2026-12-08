@@ -1,0 +1,326 @@
+{
+  "H": 3.496412992477417,
+  "width": 18.880630159378054,
+  "depth": 16.083499765396116,
+  "wall_height": 7.692108583450318,
+  "palette": [
+    {
+      "name": "薰衣草紫",
+      "hex": "#B7A0C9"
+    },
+    {
+      "name": "奶油白",
+      "hex": "#F4EBE5"
+    },
+    {
+      "name": "浅橡木",
+      "hex": "#CBA482"
+    },
+    {
+      "name": "柔雾粉",
+      "hex": "#E3B3C6"
+    },
+    {
+      "name": "植物绿",
+      "hex": "#879A5E"
+    },
+    {
+      "name": "暖灯光",
+      "hex": "#FFD6A1"
+    }
+  ],
+  "colliders": [
+    {
+      "name": "desk",
+      "min": [
+        0.5244619488716125,
+        -15.034575867652894
+      ],
+      "max": [
+        2.7971303939819334,
+        -9.96477702856064
+      ]
+    },
+    {
+      "name": "chair",
+      "min": [
+        3.048852516615436,
+        -13.026865272534916
+      ],
+      "max": [
+        4.048852516615435,
+        -11.426865272534915
+      ]
+    },
+    {
+      "name": "bed",
+      "min": [
+        14.16047261953354,
+        -15.914647102355957
+      ],
+      "max": [
+        18.11141930103302,
+        -9.990673780441284
+      ]
+    },
+    {
+      "name": "sofa",
+      "min": [
+        5.592108583450318,
+        -15.559037816524507
+      ],
+      "max": [
+        10.836728072166444,
+        -13.461190021038055
+      ]
+    },
+    {
+      "name": "bookcase",
+      "min": [
+        0.34964129924774157,
+        -7.692108583450318
+      ],
+      "max": [
+        2.09784779548645,
+        -1.5733858466148378
+      ]
+    },
+    {
+      "name": "nightstand",
+      "min": [
+        18.180630159378055,
+        -15.827332318878174
+      ],
+      "max": [
+        18.800630159378052,
+        -14.987332318878174
+      ]
+    },
+    {
+      "name": "music_nightstand",
+      "min": [
+        11.515,
+        -15.875000000000002
+      ],
+      "max": [
+        13.965,
+        -14.525
+      ]
+    }
+  ],
+  "spawn": [
+    9.090673780441284,
+    0,
+    -2.51741735458374
+  ],
+  "reading": {
+    "anchor": [
+      3.6264847326278686,
+      0,
+      -12.23744547367096
+    ],
+    "yaw": -1.5707963267948966,
+    "book_target": [
+      2.2219302654266357,
+      2.0186331272125244,
+      -12.237445831298828
+    ],
+    "chair_center": [
+      3.548852516615436,
+      0.75,
+      -12.226865272534916
+    ],
+    "seat_top": 0.75,
+    "seat_depth": 1.0,
+    "seat_width": 1.6,
+    "desk_top": 1.5998880276679992
+  },
+  "bed": {
+    "center": [
+      16.13594596028328,
+      0.629354338645935,
+      -12.927660694122315
+    ],
+    "mattress_size": [
+      3.671233642101288,
+      5.594260787963868
+    ],
+    "frame_size": [
+      3.950946681499481,
+      5.87397382736206
+    ],
+    "surface": 0.629354338645935,
+    "headboard": {
+      "height": 1.85,
+      "thickness": 0.5,
+      "top": 2.11
+    },
+    "pillow": {
+      "size": [
+        2.1,
+        1.2,
+        0.52
+      ],
+      "center": [
+        16.13594627380371,
+        14.5,
+        0.895354338645935
+      ],
+      "shape": "rectangular",
+      "centered_on_headboard": true,
+      "compressed_when_side_lying": true
+    },
+    "duvetVisible": false
+  },
+  "lamps": {
+    "desk": [
+      1.6782782363891602,
+      1.9998880276679993,
+      -10.454274847507477
+    ],
+    "bed": [
+      18.490630159378053,
+      1.3,
+      -15.407332318878174
+    ]
+  },
+  "adjustments": {
+    "chair_no_footrest": true,
+    "chair_seat_height": 0.75,
+    "chair_seat_depth": 1.0,
+    "chair_reason": "Chair moved toward desk only; character transform and mesh are unchanged. Existing buttock support remains on the cushion.",
+    "chair_moved_toward_desk": 0.15,
+    "character_not_moved": true,
+    "desk_lowered_by": 0.08,
+    "desk_height": 1.5998880276679992,
+    "removed_plant_groups": [
+      "Bookcase ivy",
+      "Bedside plant",
+      "Window plant"
+    ],
+    "soft_furniture_revision": 23,
+    "bed_revision": 24,
+    "duvet_revision": 25,
+    "bedding_revision": 26,
+    "sofa_shift_left_v5": 1.65,
+    "bedside_music_cabinet_v5": true,
+    "bed_back_shift_v8": 0.9,
+    "music_cabinet_back_shift_v8": 0.9,
+    "lamp_cabinet_back_shift_v8": 1.5,
+    "normal_pillow_export_restored": true,
+    "book_v10": {
+      "forward_shift": 0.4,
+      "paper_block_thickness": 0.09,
+      "cover_thickness": 0.018,
+      "desk_edge_margin": 0.30465173721313477
+    },
+    "sofa_shift_left_v18": 0.45,
+    "duvet_removed_v19": true
+  },
+  "room_editable_objects": 506,
+  "source_avatar_sha256": "b7cda3e95d2c96cc4bb50a18f93dfbdadac593bbb57ef27b8375f119b1acf999",
+  "pose_assets_ready": true,
+  "window": {
+    "center_x": 9.440315079689027,
+    "left": 3.7586434602737437,
+    "right": 15.12198669910431,
+    "width": 11.363343238830566,
+    "centered_on_back_wall": true
+  },
+  "musicBedside": {
+    "center": [
+      12.74,
+      0.95,
+      -15.200000000000001
+    ],
+    "size": [
+      2.45,
+      0.95,
+      1.35
+    ],
+    "top": 0.95,
+    "recordScale": 1.02,
+    "recordYaw": 0,
+    "tabletopBounds": {
+      "min": [
+        11.515,
+        0.95,
+        -15.875000000000002
+      ],
+      "max": [
+        13.965,
+        0.95,
+        -14.525
+      ]
+    }
+  },
+  "interactionApproaches": {
+    "reading": {
+      "x": 5.8,
+      "z": -11.0,
+      "yaw": -1.5707963267948966
+    },
+    "supine": {
+      "x": 16,
+      "z": -8.3,
+      "yaw": 3.141592653589793
+    },
+    "recordplayer": {
+      "x": 12.74,
+      "z": -11.75,
+      "yaw": 3.141592653589793
+    }
+  },
+  "supineOffset": [
+    0,
+    0,
+    -0.9
+  ],
+  "posters": [
+    {
+      "id": "poster_1",
+      "label": "海报一 · 书柜旁",
+      "frameNode": "Room_poster_frame_1",
+      "defaultNode": "Room_poster_default_1",
+      "center": [
+        0.15600000321865082,
+        4.6851935386657715,
+        -9.61513614654541
+      ],
+      "width": 0.8799991607666016,
+      "height": 1.2300004959106445,
+      "rotationY": 1.5707963267948966,
+      "wallNode": "Room_wall_left"
+    },
+    {
+      "id": "poster_2",
+      "label": "海报二 · 阅读区",
+      "frameNode": "Room_poster_frame_2",
+      "defaultNode": "Room_poster_default_2",
+      "center": [
+        0.15600000321865082,
+        5.174691200256348,
+        -12.06262493133545
+      ],
+      "width": 0.8799991607666016,
+      "height": 1.4799995422363281,
+      "rotationY": 1.5707963267948966,
+      "wallNode": "Room_wall_left"
+    },
+    {
+      "id": "poster_3",
+      "label": "海报三 · 窗边",
+      "frameNode": "Room_poster_frame_3",
+      "defaultNode": "Room_poster_default_3",
+      "center": [
+        0.15600000321865082,
+        4.75512170791626,
+        -14.405221939086914
+      ],
+      "width": 0.8799991607666016,
+      "height": 1.130000114440918,
+      "rotationY": 1.5707963267948966,
+      "wallNode": "Room_wall_left"
+    }
+  ]
+}
